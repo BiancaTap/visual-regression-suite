@@ -1,0 +1,54 @@
+name: Visual regression (Playwright)
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visual:
+    name: Visual regression
+    # windows-latest on purpose: screenshots are platform-specific and the
+    # committed baselines are tagged `-win32`, so CI must render on the same OS
+    # they were generated on. (The Docker/Linux alternative is in the README.)
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Format check
+        run: npm run format:check
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium
+
+      - name: Visual regression tests
+        run: npm test
+
+      # On a visual failure, the Playwright report bundles baseline / actual /
+      # diff images so the change is reviewable straight from the artifact.
+      - name: Upload report (with diffs on failure)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 14

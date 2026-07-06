@@ -1,0 +1,28 @@
+/*
+ * The "v2 deployment" — a set of *unintended* visual changes a careless commit
+ * might introduce. None of these throw errors or break a functional test; only
+ * a visual comparison catches them:
+ *
+ *  - brand colour drifted from blue to purple (affects every CTA + accent)
+ *  - the hero heading shrank
+ *  - the primary buttons became pills (design-system drift)
+ *  - the second feature card is knocked out of vertical alignment
+ *
+ * Served only when the request carries ?variant=v2 (see app/server.mjs).
+ */
+:root {
+  --brand: #7c3aed;
+  --brand-ink: #5b21b6;
+}
+
+.hero-title {
+  font-size: 2.6rem;
+}
+
+.btn-primary {
+  border-radius: 22px;
+}
+
+.features .card:nth-child(2) {
+  margin-top: 18px;
+}

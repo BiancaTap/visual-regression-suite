@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nimbus — Cloud Analytics</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <!-- INJECT_REGRESSIONS -->
+  </head>
+  <body>
+    <header class="nav" data-testid="nav">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Nimbus</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#">Product</a>
+        <a href="#">Pricing</a>
+        <a href="#">Docs</a>
+        <a href="#">Blog</a>
+      </nav>
+      <a class="btn btn-primary nav-cta" href="#">Start free</a>
+    </header>
+
+    <main>
+      <section class="hero" data-testid="hero">
+        <p class="eyebrow">Cloud analytics, minus the noise</p>
+        <h1 class="hero-title">Ship features with confidence.</h1>
+        <p class="hero-sub">
+          Nimbus watches every deploy and tells you the moment something looks off — before your
+          users do.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#">Get started</a>
+          <a class="btn btn-ghost" href="#">Book a demo</a>
+        </div>
+      </section>
+
+      <section class="stats" data-testid="stats">
+        <div class="stat">
+          <div class="stat-num">99.98%</div>
+          <div class="stat-label">Uptime</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">142ms</div>
+          <div class="stat-label">p95 latency</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3.1M</div>
+          <div class="stat-label">Events / day</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">24</div>
+          <div class="stat-label">Regions</div>
+        </div>
+      </section>
+
+      <section class="features" data-testid="features">
+        <article class="card">
+          <div class="icon icon-a" aria-hidden="true"></div>
+          <h3>Deploy tracking</h3>
+          <p>
+            Every release is fingerprinted, so a regression is tied to the change that caused it.
+          </p>
+        </article>
+        <article class="card">
+          <div class="icon icon-b" aria-hidden="true"></div>
+          <h3>Visual diffs</h3>
+          <p>
+            Pixel-level comparison flags unintended UI changes across environments automatically.
+          </p>
+        </article>
+        <article class="card">
+          <div class="icon icon-c" aria-hidden="true"></div>
+          <h3>Instant alerts</h3>
+          <p>
+            Get told in seconds when latency, errors, or the interface drift outside your baseline.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer" data-testid="footer">
+      <span>© Nimbus Analytics</span>
+      <span class="updated">Last updated: <span id="last-updated">—</span></span>
+    </footer>
+
+    <script>
+      // Deliberately dynamic content — changes on every load, so the visual
+      // tests must MASK it or the snapshot would never be stable.
+      document.getElementById('last-updated').textContent = new Date().toISOString();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+node_modules/
+
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Baselines in snapshots/ ARE committed (they're the golden images).
+# Only generated diffs / actuals live in test-results/, which is ignored above.
+
+*.log
+npm-debug.log*
+
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/
+*.swp
+
+# Local Claude Code / editor settings
+.claude/settings.local.json

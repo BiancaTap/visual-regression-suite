@@ -1,0 +1,4 @@
+# Text is stored LF; binaries (baseline screenshots) are left untouched.
+* text=auto eol=lf
+*.png binary
+package-lock.json -diff
