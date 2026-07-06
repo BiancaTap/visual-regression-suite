@@ -23,10 +23,10 @@ Running the suite against that deployment (`npm run test:regressed`):
 
 ```
 ✓ stats component matches the baseline          # unchanged → correctly passes
-✘ nav component      3,944 pixels differ         # brand colour + pill buttons
-✘ hero component     (colour + heading size)
-✘ features component (card knocked out of line)
-✘ full page          37,173 pixels differ (dimensions shifted 954→965px)
+✘ nav component      brand colour + pill buttons exceed tolerance
+✘ hero component     colour + heading size
+✘ features component card knocked out of alignment
+✘ full page          many pixels differ (page height also shifted)
 ```
 
 Note the **`stats` component still passes** — the harness flags what changed and ignores what didn't. No false positives.
